@@ -4,6 +4,10 @@ import com.petsalud.backendpetsalud.dto.AuthRequest;
 import com.petsalud.backendpetsalud.dto.AuthResponse;
 import com.petsalud.backendpetsalud.security.JwtService;
 import com.petsalud.backendpetsalud.security.UsuarioDetailsService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -28,6 +32,11 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
+    @Operation(summary = "Iniciar sesión", description = "Autentica al usuario con email y contraseña y retorna un token JWT")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Autenticación exitosa, se retorna el token JWT"),
+            @ApiResponse(responseCode = "401", description = "Credenciales inválidas", content = @Content)
+    })
     @PostMapping("/login")
     public AuthResponse login(@RequestBody AuthRequest request) {
         authenticationManager.authenticate(
