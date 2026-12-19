@@ -2,6 +2,7 @@ package com.petsalud.backendpetsalud.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -37,8 +38,29 @@ public class SecurityConfig {
                                 "/swagger-resources/**",
                                 "/webjars/**")
                         .permitAll()
-                        .anyRequest()
-                        .authenticated())
+
+                        .requestMatchers(HttpMethod.POST, "/api/citas/**").hasAnyRole("CLIENTE", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/citas/**/estado").hasAnyRole("VETERINARIO", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/citas/**")
+                        .hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/citas/**").hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+
+                        .requestMatchers("/api/expedientes/**").hasAnyRole("VETERINARIO", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/expedientes/**")
+                        .hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+
+                        .requestMatchers(HttpMethod.POST, "/api/productos/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/productos/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/productos/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/productos/**")
+                        .hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+
+                        .requestMatchers("/api/ventas/**").hasAnyRole("CLIENTE", "ADMIN")
+                        .requestMatchers("/api/mascotas/**").hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+                        .requestMatchers("/api/recompensas/**").hasAnyRole("CLIENTE", "ADMIN")
+                        .requestMatchers("/api/notificaciones/**").hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
+
+                        .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
