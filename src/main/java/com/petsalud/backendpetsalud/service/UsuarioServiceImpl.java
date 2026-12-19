@@ -47,6 +47,13 @@ public class UsuarioServiceImpl implements UsuarioService {
             usuario.setApellido(usuarioActualizado.getApellido());
             usuario.setTelefono(usuarioActualizado.getTelefono());
             usuario.setDireccion(usuarioActualizado.getDireccion());
+            usuario.setEmail(usuarioActualizado.getEmail());
+            usuario.setRol(usuarioActualizado.getRol());
+
+            if (usuarioActualizado.getPassword() != null && !usuarioActualizado.getPassword().isBlank()) {
+                usuario.setPassword(passwordEncoder.encode(usuarioActualizado.getPassword()));
+            }
+
             return usuarioRepository.save(usuario);
         }).orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
     }
