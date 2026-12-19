@@ -7,7 +7,12 @@ import java.util.Optional;
 
 public interface RecompensaService {
     Recompensa agregarRecompensa(Long usuarioId, Recompensa recompensa);
+
     Optional<Recompensa> obtenerRecompensaPorId(Long id);
+
     List<Recompensa> listarRecompensasPorUsuario(Long usuarioId);
+
     void eliminarRecompensa(Long id);
+
+    List<Recompensa> listarTodas();
 }

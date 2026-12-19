@@ -118,4 +118,24 @@ public class ExpedienteMedicoController {
                 expedienteMedicoService.eliminarRegistro(id);
                 return ResponseEntity.noContent().build();
         }
+
+        @Operation(summary = "Listar todos los expedientes médicos", description = "Retorna el listado completo de expedientes")
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = "200", description = "Listado obtenido correctamente")
+        })
+        @GetMapping
+        public CollectionModel<EntityModel<ExpedienteMedico>> listarTodosLosExpedientes() {
+                List<EntityModel<ExpedienteMedico>> expedientes = expedienteMedicoService.listarTodos().stream()
+                                .map(exp -> {
+                                        EntityModel<ExpedienteMedico> recurso = EntityModel.of(exp);
+                                        recurso.add(linkTo(methodOn(ExpedienteMedicoController.class)
+                                                        .obtenerRegistroPorId(exp.getId())).withSelfRel());
+                                        return recurso;
+                                })
+                                .collect(Collectors.toList());
+
+                return CollectionModel.of(expedientes,
+                                linkTo(methodOn(ExpedienteMedicoController.class).listarTodosLosExpedientes())
+                                                .withSelfRel());
+        }
 }

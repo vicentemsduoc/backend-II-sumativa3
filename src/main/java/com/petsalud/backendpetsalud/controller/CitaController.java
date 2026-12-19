@@ -182,4 +182,24 @@ public class CitaController {
                                 linkTo(methodOn(CitaController.class).listarCitasEntreFechas(inicio, fin))
                                                 .withSelfRel());
         }
+
+        @Operation(summary = "Listar todas las citas", description = "Retorna el listado completo de citas del sistema")
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = "200", description = "Listado obtenido correctamente")
+        })
+        @GetMapping
+        public CollectionModel<EntityModel<Cita>> listarTodasLasCitas() {
+                List<EntityModel<Cita>> citas = citaService.listarTodas().stream()
+                                .map(cita -> {
+                                        EntityModel<Cita> recurso = EntityModel.of(cita);
+                                        recurso.add(linkTo(
+                                                        methodOn(CitaController.class).obtenerCitaPorId(cita.getId()))
+                                                        .withSelfRel());
+                                        return recurso;
+                                })
+                                .collect(Collectors.toList());
+
+                return CollectionModel.of(citas,
+                                linkTo(methodOn(CitaController.class).listarTodasLasCitas()).withSelfRel());
+        }
 }

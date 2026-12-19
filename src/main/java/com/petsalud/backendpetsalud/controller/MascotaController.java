@@ -123,4 +123,23 @@ public class MascotaController {
                                 linkTo(methodOn(MascotaController.class).listarMascotasPorPropietario(propietarioId))
                                                 .withSelfRel());
         }
+
+        @Operation(summary = "Listar todas las mascotas", description = "Retorna el listado completo de mascotas")
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = "200", description = "Listado obtenido correctamente")
+        })
+        @GetMapping
+        public CollectionModel<EntityModel<Mascota>> listarTodasLasMascotas() {
+                List<EntityModel<Mascota>> mascotas = mascotaService.listarTodas().stream()
+                                .map(mascota -> {
+                                        EntityModel<Mascota> recurso = EntityModel.of(mascota);
+                                        recurso.add(linkTo(methodOn(MascotaController.class)
+                                                        .obtenerMascotaPorId(mascota.getId())).withSelfRel());
+                                        return recurso;
+                                })
+                                .collect(Collectors.toList());
+
+                return CollectionModel.of(mascotas,
+                                linkTo(methodOn(MascotaController.class).listarTodasLasMascotas()).withSelfRel());
+        }
 }

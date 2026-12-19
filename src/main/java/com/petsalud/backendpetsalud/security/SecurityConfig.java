@@ -40,7 +40,7 @@ public class SecurityConfig {
                         .permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/api/citas/**").hasAnyRole("CLIENTE", "ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/citas/**/estado").hasAnyRole("VETERINARIO", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/citas/*/estado").hasAnyRole("VETERINARIO", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/citas/**")
                         .hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/citas/**").hasAnyRole("CLIENTE", "VETERINARIO", "ADMIN")
